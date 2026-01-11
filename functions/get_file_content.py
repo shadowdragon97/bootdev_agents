@@ -35,7 +35,7 @@ def get_file_content(working_directory, file_path):
     except Exception as e:
         print(e)
 
-    return f"file_content_string"
+    return file_content_string
 
 
 schema_get_file_content = types.FunctionDeclaration(

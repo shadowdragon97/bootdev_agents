@@ -48,7 +48,7 @@ def run_python_file(working_directory, file_path, args=None):
     except subprocess.TimeoutExpired:
         return "Error: Process timed out after 30 seconds"
     except Exception as e:
-        f"Error: executing Python file: {e}"
+        return f"Error: executing Python file: {e}"
 
 
 schema_run_python_file = types.FunctionDeclaration(
