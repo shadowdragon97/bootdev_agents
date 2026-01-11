@@ -41,9 +41,22 @@ else:
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
 if response.function_calls:
-    fun_call = response.function_calls
-    print(fun_call)
-    for function_call in fun_call:
-        print(f"Calling functions: {function_call.name}({function_call.args})")
+    fun_call = response.function_calls[0]
+
+    function_call_result = call_function(fun_call, args.verbose)
+
+    if not (function_call_result.parts):
+        raise Exception("function call none")
+
+    part = function_call_result.parts[0]
+    if not (part.function_response):
+        raise Exception("function call none")
+
+    results = []
+    results.append(part)
+
+    if args.verbose:
+        print(f"-> {part.function_response.response}")
+        print(response.text)
 else:
     print(response.text)

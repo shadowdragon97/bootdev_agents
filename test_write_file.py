@@ -1,4 +1,4 @@
-from functions.write_to_file import *
+from functions.write_file import *
 
 try:
     print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
